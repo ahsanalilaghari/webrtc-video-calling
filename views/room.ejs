@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <script>
+    const roomID = "<%= roomID %>"
+    const SOCKET_ID = "<%= socketID %>";
+  </script>
+  <script defer src="https://unpkg.com/peerjs@1.2.0/dist/peerjs.min.js"></script>
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script src="client.js" defer></script>
+  <title>Document</title>
+  <style>
+    body{
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #video-grid {
+      width: 100%;
+      max-width: 900px; 
+      display: grid;
+      gap: 2em;
+      grid-template-columns: repeat(auto-fill, 300px);
+    }
+    
+    video {      
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      background: black;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    legend {
+      background-color: #000;
+      color: #fff;
+      padding: 3px 6px;
+    }
+  </style>
+</head>
+<body>
+  <fieldset>
+    <legend>My Room</legend>
+    <div id="video-grid"></div>
+  </fieldset>
+</body>
+</html>

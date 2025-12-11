@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat App Home</title>
+  <script>
+    let userInfo = <%- JSON.stringify(userInfo) %>
+    console.log(userInfo)
+    console.log(userInfo.username)
+  </script>
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script src="script.js" type="module" defer></script>
+</head>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+  }
+  
+  body, html {
+    height: 100%;
+    width: 100%;
+    background-color: #f0f0f0;
+  }
+  
+  .container {
+    display: flex;
+    height: 100vh;
+  }
+  
+  .user-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-right: 2px solid #ccc;
+    background-color: #fff;
+  }
+  
+  .avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 2px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 30px;
+    background-color: white;
+    position: relative; /* this is the key */
+  }
+  
+  
+  .welcome-text {
+    padding: 15px 30px;
+    font-size: 16px;
+    border: 1px solid #333;
+    background-color: white;
+  }
+  
+  .friend-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #fff;
+  }
+  
+  .friend-list {
+    width: 70%;
+    border: 1px solid #333;
+    padding: 20px;
+    background-color: white;
+  }
+  
+  .friend {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  
+  .friend-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #333;
+    margin-right: 15px;
+    background-color: white;
+  }
+  
+  .friend-btn {
+    padding: 8px 20px;
+    border: 1px solid #333;
+    background-color: white;
+    cursor: pointer;
+  }
+  .status-circle {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    border: 2px solid white;
+  }
+  
+  .friend-avatar {
+    position: relative;
+  }
+  
+  /* Status colors */
+  .online {
+    background-color: #4caf50; /* Green */
+  }
+  
+  .offline {
+    background-color: #9e9e9e; /* Gray */
+  }
+  
+  .away {
+    background-color: #ffc107; /* Amber */
+  }
+  
+</style>
+
+<body>
+  <div class="container">
+    <!-- Left: User Info -->
+    <div class="user-section">
+        <div class="avatar">
+          <span id="username"></span>
+          <div class="status-circle online"></div>
+        </div>
+        <div class="welcome-text">Welcome, <span id="username2"></span></div>
+      </div>
+      
+    <!-- Right: Friend List -->
+    <div class="friend-section">
+      <div id="friend-list" class="friend-list"></div>
+    </div>
+  </div>
+</body>
+
+
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/antd@4.22.5/dist/antd.min.css"
+    />
+  </head>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: sans-serif;
+      background-color: #f7f7f7;
+    }
+
+    .all-container {
+      width: 50%;
+      height: 60%;
+      border-radius: 4px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: row;
+    }
+
+    .login-container {
+      background: white;
+      padding: 30px;
+      text-align: center;
+      width: 40%;
+    }
+
+    .login-form {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-container h2 {
+      margin-top: 50px;
+      margin-bottom: 20px;
+      font-size: 3 em !important;
+      font-weight: bolder;
+    }
+
+    .login-container input {
+      width: 80%;
+      padding: 10px;
+      margin: 10px 0;
+
+      font-size: 14px;
+    }
+
+    .login-button {
+      width: 80%;
+      padding: 10px;
+      background-color: #333;
+      color: white;
+      border: none;
+      font-size: 14px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .login-container button:hover {
+      background-color: #555;
+    }
+  </style>
+
+  <body>
+    <img
+        style="width: 100%; height: 100%; z-index: -1;position: absolute;"
+        src="https://img.freepik.com/free-vector/elegant-white-background-with-shiny-lines_1017-17580.jpg?t=st=1743818441~exp=1743822041~hmac=efeaee80b8dae683da4eb565046dca1ee493400999a27f6539ebfe77603c594b&w=2000"
+      />
+    <div class="all-container">
+      
+      <div style="width: 60%">
+        <img
+          src="https://img.freepik.com/free-vector/access-control-system-abstract-concept_335657-3180.jpg"
+          alt="Logo"
+          style="width: 100%; height: 100%"
+        />
+      </div>
+      <div class="login-container">
+        <h2 style="font-size: 40px;">Login</h2>
+
+        <form id="login-form">
+          <input type="text" placeholder="Username" id="username" required />
+          <button class="login-button" type="submit">Login</button>
+        </form>
+      </div>
+  </body>
+  <script src="https://cdn.jsdelivr.net/npm/antd@4.22.5/dist/antd.min.js"></script>
+  <script>
+    const loginForm = document.querySelector("#login-form")
+    const loginUsername = loginForm.querySelector("#username")
+  const loginBtn = loginForm.querySelector("button")
+
+  loginBtn.addEventListener("click", async(e) => {
+    e.preventDefault()
+    const userInfoObj = await getData(loginUsername.value);
+    const userInfo = encodeURIComponent(JSON.stringify(userInfoObj))
+
+    if (userInfoObj != null)
+      window.location.href = `/index?userInfo=${userInfo}`;
+  })
+
+    async function getData(username) {
+    const url = `${window.location.origin}/user/login`;
+      try {
+        const response = await fetch(url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ username }),
+        });
+        if (!response.ok) {
+          throw new Error(`Response status: ${response.status}`);
+        }
+
+        const userInfo = await response.json();
+      // console.log('Info', userInfo)
+      return userInfo
+      // window.localStorage.setItem("userInfo", JSON.stringify(userInfo))
+      // console.log(userInfo);
+      } catch (error) {
+        console.error(error.message);
+      return null
+      }
+    }
+
+    // getData()
+  </script>
+</html>
