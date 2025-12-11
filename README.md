@@ -33,14 +33,14 @@ A minimal peer-to-peer video calling web app using WebRTC for media and Socket.I
 - Execute "npm i" command on cmd in the current directory
 - Finally, execute "npm run devStart" to run the node server
 
-# To run the application
+## To run the application
 - Open your browser and hit "localhost:3000"
 - Allow media permissions
 - You will notice you are the only one in the room
 - Duplicate the tab or copy the same url for the search bar and paste in a new tab
 - You will see another instance of you
 
-# To access the app from different devices
+## To access the app from different devices
 - We need to expose our local port on the public internet
 - We set up tunnelling via localtunnel npm package
 - On your terminal, execute "npm install -g localtunnel" to install it
