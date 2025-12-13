@@ -24,7 +24,9 @@ A minimal peer-to-peer video calling web app using WebRTC for media and Socket.I
 - **WebRTC Helper:** PeerJS
 - **Frontend:** HTML, CSS, JavaScript, EJS templates
 
+## Video Call b/w my phone and laptop screenshot
 
+![Video Call Screenshot](./Video-call.png)
 
 # Setup
 
